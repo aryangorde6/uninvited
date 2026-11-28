@@ -3,7 +3,7 @@
   {
    "arm": "control",
    "asn": 198364,
-   "attempts": 319,
+   "attempts": 446,
    "ban_seconds": 0,
    "bans": 0,
    "came_back_hours": 20.32,
@@ -18,7 +18,7 @@
   {
    "arm": "control",
    "asn": 4766,
-   "attempts": 17,
+   "attempts": 97,
    "ban_seconds": 0,
    "bans": 0,
    "came_back_hours": null,
@@ -138,12 +138,12 @@
   {
    "arm": "ban_10m",
    "asn": 198364,
-   "attempts": 9,
+   "attempts": 28,
    "ban_seconds": 600,
-   "bans": 2,
+   "bans": 4,
    "came_back_hours": null,
    "country": "RO",
-   "dropped": 47,
+   "dropped": 107,
    "first_catch": 1795692129.5,
    "first_server": "server-eu-central-1-22",
    "id": "ip-673fc4e71bd65b065167",
@@ -163,22 +163,22 @@
    "first_server": "server-ap-southeast-1-19",
    "id": "ip-3c2bd9f413659866ec42",
    "net": "net-7c2d9f817c88",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
    "asn": 198364,
-   "attempts": 0,
+   "attempts": 9,
    "ban_seconds": 43200,
-   "bans": 1,
+   "bans": 2,
    "came_back_hours": null,
    "country": "RO",
-   "dropped": 228,
+   "dropped": 458,
    "first_catch": 1795695802.6,
    "first_server": "server-eu-central-1-18",
    "id": "ip-556d6c90071d35fc8a00",
    "net": "net-e35edc3fd70d",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -193,7 +193,7 @@
    "first_server": "server-ap-southeast-1-30",
    "id": "ip-2b8ae27562f38471a104",
    "net": "net-e35edc3fd70d",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -208,12 +208,12 @@
    "first_server": "server-eu-central-1-2",
    "id": "ip-aae46229c2e7241b6ed2",
    "net": "net-71a256820a9d",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "control",
    "asn": 209242,
-   "attempts": 1139,
+   "attempts": 2287,
    "ban_seconds": 0,
    "bans": 0,
    "came_back_hours": null,
@@ -223,22 +223,22 @@
    "first_server": "server-ap-southeast-1-27",
    "id": "ip-f91e6c964d5127f752ae",
    "net": "net-95ac66be4d19",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
    "asn": 198364,
-   "attempts": 0,
+   "attempts": 10,
    "ban_seconds": 43200,
-   "bans": 1,
+   "bans": 2,
    "came_back_hours": null,
    "country": "RO",
-   "dropped": 192,
+   "dropped": 378,
    "first_catch": 1795702688.4,
    "first_server": "server-eu-north-1-43",
    "id": "ip-a69f3ec93b9606f52aac",
    "net": "net-e35edc3fd70d",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -253,7 +253,7 @@
    "first_server": "server-us-east-1-1",
    "id": "ip-a2afe75b633d8d670b7a",
    "net": "net-beaa3ce3e285",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -268,7 +268,7 @@
    "first_server": "server-ap-southeast-1-30",
    "id": "ip-7ee8b8e70926f83ed91a",
    "net": "net-eaa8e1bd31c7",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -283,7 +283,7 @@
    "first_server": "server-us-east-2-32",
    "id": "ip-b40bc18837a2975b62d0",
    "net": "net-e35edc3fd70d",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_10m",
@@ -298,7 +298,7 @@
    "first_server": "server-eu-west-1-38",
    "id": "ip-0257e7b3402b230d99da",
    "net": "net-bd17c8d42141",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_10m",
@@ -313,12 +313,12 @@
    "first_server": "server-eu-central-1-18",
    "id": "ip-3e7db09321f20996c65e",
    "net": "net-8508590f7894",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "control",
    "asn": 9808,
-   "attempts": 1,
+   "attempts": 794,
    "ban_seconds": 0,
    "bans": 0,
    "came_back_hours": null,
@@ -328,7 +328,7 @@
    "first_server": "server-ap-northeast-1-44",
    "id": "ip-86158cf948860a1c6217",
    "net": "net-30a7007cecd2",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -343,7 +343,7 @@
    "first_server": "server-ap-southeast-1-7",
    "id": "ip-772d3c3aa79e34a1927b",
    "net": "net-e35edc3fd70d",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -358,22 +358,22 @@
    "first_server": "server-us-west-2-8",
    "id": "ip-ae28da99980f76801a4c",
    "net": "net-18ed3028f90d",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_10m",
    "asn": 198364,
-   "attempts": 31,
+   "attempts": 41,
    "ban_seconds": 600,
-   "bans": 4,
-   "came_back_hours": null,
+   "bans": 5,
+   "came_back_hours": 23.43,
    "country": "RO",
-   "dropped": 100,
+   "dropped": 130,
    "first_catch": 1795717106.2,
    "first_server": "server-ap-southeast-1-7",
    "id": "ip-9232200059b67b52750a",
    "net": "net-e35edc3fd70d",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_10m",
@@ -388,7 +388,7 @@
    "first_server": "server-us-west-1-34",
    "id": "ip-4a7a15ed7802ec3ab9d9",
    "net": "net-377467b228fb",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -403,37 +403,37 @@
    "first_server": "server-eu-central-1-14",
    "id": "ip-e679089ebcf361cc123d",
    "net": "net-3d6c9e31ecbc",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_10m",
    "asn": 4766,
-   "attempts": 0,
+   "attempts": 5,
    "ban_seconds": 600,
-   "bans": 1,
-   "came_back_hours": null,
+   "bans": 2,
+   "came_back_hours": 23.92,
    "country": "KR",
-   "dropped": 6,
+   "dropped": 11,
    "first_catch": 1795718822.9,
    "first_server": "server-us-west-1-35",
    "id": "ip-a2dab7298057a99f4918",
    "net": "net-1991d212269d",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "control",
    "asn": 23724,
-   "attempts": 389,
+   "attempts": 678,
    "ban_seconds": 0,
    "bans": 0,
-   "came_back_hours": null,
+   "came_back_hours": 16.87,
    "country": "CN",
    "dropped": 0,
    "first_catch": 1795720510.9,
    "first_server": "server-ap-southeast-1-30",
    "id": "ip-7a77671876a07bc4a658",
    "net": "net-e0a570237a6b",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -448,7 +448,7 @@
    "first_server": "server-ap-northeast-1-44",
    "id": "ip-92b8f3fc9c3b4f6e2a9b",
    "net": "net-255193d8ed8e",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_10m",
@@ -463,7 +463,7 @@
    "first_server": "server-us-east-1-21",
    "id": "ip-e8c8610500599531f772",
    "net": "net-458230176bd0",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -478,7 +478,7 @@
    "first_server": "server-us-west-2-24",
    "id": "ip-150adca79337f33af37f",
    "net": "net-840b16485822",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_10m",
@@ -493,7 +493,7 @@
    "first_server": "server-eu-central-1-14",
    "id": "ip-ccd15a3a546309614c23",
    "net": "net-7f6fa0c07b25",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -508,7 +508,7 @@
    "first_server": "server-ap-southeast-2-46",
    "id": "ip-af801f3c08bbad19e0ba",
    "net": "net-6ef8d436d40a",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -523,7 +523,7 @@
    "first_server": "server-eu-central-1-10",
    "id": "ip-0d2a4abdbe1984b18311",
    "net": "net-b2379bd472ac",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -538,7 +538,7 @@
    "first_server": "server-us-east-1-1",
    "id": "ip-0bf7a9f58102e3378c7b",
    "net": "net-5a867debc580",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_10m",
@@ -553,7 +553,7 @@
    "first_server": "server-us-east-1-5",
    "id": "ip-4e277661a119c7df3d14",
    "net": "net-e35edc3fd70d",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -568,7 +568,7 @@
    "first_server": "server-eu-north-1-43",
    "id": "ip-7fbede2465d6b88cc2a7",
    "net": "net-fcd16fc57f1b",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -583,7 +583,7 @@
    "first_server": "server-us-east-1-17",
    "id": "ip-a7d3c6fde4c1f7f3a121",
    "net": "net-a4b4d6fcb169",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -598,7 +598,7 @@
    "first_server": "server-us-west-1-35",
    "id": "ip-37b07e7fdb3c1961df8e",
    "net": "net-c9dc8180576e",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -613,7 +613,7 @@
    "first_server": "server-ap-southeast-1-7",
    "id": "ip-78b984abff8eac6e98bf",
    "net": "net-874a37270fda",
-   "window": "open"
+   "window": "closed"
   },
   {
    "arm": "ban_10m",
@@ -628,7 +628,7 @@
    "first_server": "server-ap-southeast-1-23",
    "id": "ip-616e60f03f6fd8a15d0f",
    "net": "net-2ab5119ecd44",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -643,22 +643,22 @@
    "first_server": "server-ap-southeast-1-30",
    "id": "ip-2b4616a385750db0cc54",
    "net": "net-fd2854a829fc",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
    "asn": 198364,
-   "attempts": 0,
+   "attempts": 9,
    "ban_seconds": 43200,
-   "bans": 1,
-   "came_back_hours": null,
+   "bans": 2,
+   "came_back_hours": 21.35,
    "country": "RO",
-   "dropped": 174,
+   "dropped": 347,
    "first_catch": 1795746345.8,
    "first_server": "server-ap-southeast-1-11",
    "id": "ip-ffb363df05c2b43968da",
    "net": "net-e35edc3fd70d",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -673,22 +673,22 @@
    "first_server": "server-ap-northeast-1-44",
    "id": "ip-7be4fad2c59dea972697",
    "net": "net-d1cc340ff5a6",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
    "asn": 48090,
-   "attempts": 0,
+   "attempts": 25,
    "ban_seconds": 43200,
-   "bans": 1,
+   "bans": 2,
    "came_back_hours": null,
    "country": "GB",
-   "dropped": 15,
+   "dropped": 27,
    "first_catch": 1795747344.7,
    "first_server": "server-us-east-1-17",
    "id": "ip-bf4381dbabf6e499ab15",
    "net": "net-dcb2e2f1a7bb",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -703,7 +703,7 @@
    "first_server": "server-ap-southeast-1-7",
    "id": "ip-3bd9cf663131ff0f3b15",
    "net": "net-47faafa8778f",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -718,7 +718,7 @@
    "first_server": "server-us-west-1-34",
    "id": "ip-3439622ac8db05614bff",
    "net": "net-e35edc3fd70d",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -733,7 +733,7 @@
    "first_server": "server-us-east-1-25",
    "id": "ip-9c068edcbbe61f8bfd91",
    "net": "net-f45a2c823f50",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_10m",
@@ -748,22 +748,22 @@
    "first_server": "server-us-east-1-1",
    "id": "ip-ed8964497cfe62c002b9",
    "net": "net-e35edc3fd70d",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
    "asn": 198364,
-   "attempts": 0,
+   "attempts": 10,
    "ban_seconds": 43200,
-   "bans": 1,
-   "came_back_hours": null,
+   "bans": 2,
+   "came_back_hours": 15.6,
    "country": "RO",
-   "dropped": 180,
+   "dropped": 352,
    "first_catch": 1795750261.1,
    "first_server": "server-ap-southeast-1-23",
    "id": "ip-e0c95dc4ba354d44c5e5",
    "net": "net-e35edc3fd70d",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_10m",
@@ -778,7 +778,7 @@
    "first_server": "server-ap-southeast-1-27",
    "id": "ip-a76cebcc700f0f081c96",
    "net": "net-f6e12af93ac1",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -793,7 +793,7 @@
    "first_server": "server-us-west-2-12",
    "id": "ip-2688c95b273c40d63cfd",
    "net": "net-4b4d7ce703fc",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -808,7 +808,7 @@
    "first_server": "server-us-east-1-21",
    "id": "ip-a094a5bafc02200736b7",
    "net": "net-e87a8466ffb1",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -823,7 +823,7 @@
    "first_server": "server-us-west-2-4",
    "id": "ip-7a1d9f7d85b074d11587",
    "net": "net-fd2854a829fc",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_10m",
@@ -838,22 +838,22 @@
    "first_server": "server-eu-central-1-10",
    "id": "ip-04a9d1effcc191834db1",
    "net": "net-51fa8e7dcaec",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_10m",
    "asn": 135377,
-   "attempts": 140,
+   "attempts": 336,
    "ban_seconds": 600,
-   "bans": 11,
+   "bans": 24,
    "came_back_hours": null,
    "country": "HK",
-   "dropped": 240,
+   "dropped": 577,
    "first_catch": 1795763860.0,
    "first_server": "server-us-west-1-34",
    "id": "ip-a6706cc42cd51f73b896",
    "net": "net-09df5192dcbc",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -868,7 +868,7 @@
    "first_server": "server-us-east-1-29",
    "id": "ip-0d9a424dd825bfd03fd6",
    "net": "net-59809f2c58c5",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -883,22 +883,22 @@
    "first_server": "server-eu-west-2-40",
    "id": "ip-ac4decba1023c927639e",
    "net": "net-e35edc3fd70d",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
    "asn": 198364,
-   "attempts": 1,
+   "attempts": 11,
    "ban_seconds": 43200,
-   "bans": 2,
-   "came_back_hours": null,
+   "bans": 3,
+   "came_back_hours": 20.2,
    "country": "RO",
-   "dropped": 360,
+   "dropped": 553,
    "first_catch": 1795766362.6,
    "first_server": "server-us-west-2-12",
    "id": "ip-b99dc74feabb90cb1526",
    "net": "net-e35edc3fd70d",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -913,7 +913,7 @@
    "first_server": "server-eu-central-1-10",
    "id": "ip-d016b0cb3eecbde1bcb7",
    "net": "net-b36cc5cc4cd7",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -928,7 +928,7 @@
    "first_server": "server-ap-southeast-1-7",
    "id": "ip-a160722e0d8ba2b72e30",
    "net": "net-9eb0a638a4ba",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -943,7 +943,7 @@
    "first_server": "server-us-west-1-34",
    "id": "ip-84340d5354f0a51d12af",
    "net": "net-33e09b6ff1f2",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "ban_12h",
@@ -958,7 +958,7 @@
    "first_server": "server-us-west-2-20",
    "id": "ip-8952e4ab0004c0f5ab93",
    "net": "net-fc5f36ba012d",
-   "window": "not started"
+   "window": "closed"
   },
   {
    "arm": "control",
@@ -973,7 +973,7 @@
    "first_server": "server-ap-southeast-1-23",
    "id": "ip-abac3294d7b7e156b227",
    "net": "net-80757e0f22d4",
-   "window": "not started"
+   "window": "closed"
   }
  ],
  "experiment": {
@@ -996,273 +996,278 @@
  },
  "gate": {
   "pass": true,
-  "text": "INTEGRITY GATE\n  [PASS] sample ratio (34/33/33): {'control': 25, 'ban_10m': 17, 'ban_12h': 23}, p = 0.493\n  [PASS] no unknown arm values: 0 attackers with a value outside 0/600/43200\n  [PASS] came_back: log matches state: 3 logged, 3 in state\n  [PASS] every event batch accepted by Flagsmith: 68 batches, 0 not 2xx\n  [----] Flagsmith comparison skipped (no --flagsmith file)\n  [info] A/A noise floor (control, even vs odd identity): 1/3 vs 1/2, p = 0.71\n\nGATE: PASS\n\nRESULTS (only attackers whose window has closed: 10 of 65)\n\nPrimary: one unit per address\n  control      2 of     5 came back  (40.0%)\n  ban_10m      0 of     3 came back  (0.0%)\n  ban_12h      0 of     2 came back  (0.0%)\n  ban_10m vs control: P(lower) = 83.2%, difference -40.0 points, 95% interval -66.6 to +27.8: can't call it (interval spans zero)\n  ban_12h vs control: P(lower) = 76.1%, difference -40.0 points, 95% interval -64.7 to +37.7: can't call it (interval spans zero)\n  smallest drop this sample could detect: about 137 points\n\nRobustness: one unit per /24\n  control      1 of     3 came back  (33.3%)\n  ban_10m      0 of     1 came back  (0.0%)\n  ban_12h      0 of     2 came back  (0.0%)\n  ban_10m vs control: P(lower) = 60.1%, difference -33.3 points, 95% interval -63.9 to +56.4: can't call it (interval spans zero)\n  ban_12h vs control: P(lower) = 71.3%, difference -33.3 points, 95% interval -67.0 to +42.4: can't call it (interval spans zero)\n  smallest drop this sample could detect: about 187 points\n\nRobustness: one unit per network operator (ASN)\n  control      1 of     3 came back  (33.3%)\n  ban_10m      0 of     1 came back  (0.0%)\n  ban_12h      0 of     2 came back  (0.0%)\n  ban_10m vs control: P(lower) = 60.1%, difference -33.3 points, 95% interval -63.9 to +56.4: can't call it (interval spans zero)\n  ban_12h vs control: P(lower) = 71.3%, difference -33.3 points, 95% interval -67.0 to +42.4: can't call it (interval spans zero)\n  smallest drop this sample could detect: about 187 points"
+  "text": "INTEGRITY GATE\n  [PASS] sample ratio (34/33/33): {'control': 25, 'ban_10m': 17, 'ban_12h': 23}, p = 0.493\n  [PASS] no unknown arm values: 0 attackers with a value outside 0/600/43200\n  [PASS] came_back: log matches state: 9 logged, 9 in state\n  [PASS] every event batch accepted by Flagsmith: 74 batches, 0 not 2xx\n  [PASS] Flagsmith exposures = enrolments (control): Flagsmith 25, controller 25\n  [PASS] Flagsmith conversions = came_back (control): Flagsmith 4, controller 4\n  [PASS] Flagsmith exposures = enrolments (ban_10m): Flagsmith 17, controller 17\n  [PASS] Flagsmith conversions = came_back (ban_10m): Flagsmith 2, controller 2\n  [PASS] Flagsmith exposures = enrolments (ban_12h): Flagsmith 23, controller 23\n  [PASS] Flagsmith conversions = came_back (ban_12h): Flagsmith 3, controller 3\n  [info] A/A noise floor (control, even vs odd identity): 3/13 vs 1/12, p = 0.32\n\nGATE: PASS\n\nRESULTS (only attackers whose window has closed: 65 of 65)\n\nPrimary: one unit per address\n  control      4 of    25 came back  (16.0%)\n  ban_10m      2 of    17 came back  (11.8%)\n  ban_12h      3 of    23 came back  (13.0%)\n  ban_10m vs control: P(lower) = 61.6%, difference -4.2 points, 95% interval -23.9 to +19.8: can't call it (interval spans zero)\n  ban_12h vs control: P(lower) = 60.4%, difference -3.0 points, 95% interval -22.9 to +17.9: can't call it (interval spans zero)\n  smallest drop this sample could detect: about 35 points\n\nRobustness: one unit per /24\n  control      2 of    20 came back  (10.0%)\n  ban_10m      1 of    12 came back  (8.3%)\n  ban_12h      0 of    15 came back  (0.0%)\n  ban_10m vs control: P(lower) = 49.7%, difference -1.7 points, 95% interval -21.1 to +25.2: can't call it (interval spans zero)\n  ban_12h vs control: P(lower) = 82.9%, difference -10.0 points, 95% interval -26.4 to +10.5: can't call it (interval spans zero)\n  smallest drop this sample could detect: about 34 points\n\nRobustness: one unit per network operator (ASN)\n  control      2 of    15 came back  (13.3%)\n  ban_10m      0 of     9 came back  (0.0%)\n  ban_12h      0 of     8 came back  (0.0%)\n  ban_10m vs control: P(lower) = 78.3%, difference -13.3 points, 95% interval -32.8 to +17.3: can't call it (interval spans zero)\n  ban_12h vs control: P(lower) = 75.5%, difference -13.3 points, 95% interval -32.4 to +19.9: can't call it (interval spans zero)\n  smallest drop this sample could detect: about 48 points"
  },
- "generated": 1795779652.7,
- "last_heartbeat": 1795779518.4,
+ "generated": 1795858995.2,
+ "last_heartbeat": 1795858812.2,
+ "rollout": {
+  "at": 1795858366.9,
+  "banned": 3,
+  "value": 600
+ },
  "servers": [
   {
-   "events": 1356,
+   "events": 1567,
    "name": "server-ap-northeast-1-44",
    "region": "ap-northeast-1"
   },
   {
-   "events": 23,
+   "events": 1939,
    "name": "server-ap-northeast-1-45",
    "region": "ap-northeast-1"
   },
   {
-   "events": 216,
+   "events": 594,
    "name": "server-ap-southeast-1-11",
    "region": "ap-southeast-1"
   },
   {
-   "events": 183,
+   "events": 1428,
    "name": "server-ap-southeast-1-15",
    "region": "ap-southeast-1"
   },
   {
-   "events": 65,
+   "events": 1392,
    "name": "server-ap-southeast-1-19",
    "region": "ap-southeast-1"
   },
   {
-   "events": 1305,
+   "events": 1321,
    "name": "server-ap-southeast-1-23",
    "region": "ap-southeast-1"
   },
   {
-   "events": 1190,
+   "events": 1252,
    "name": "server-ap-southeast-1-27",
    "region": "ap-southeast-1"
   },
   {
-   "events": 28,
+   "events": 717,
    "name": "server-ap-southeast-1-3",
    "region": "ap-southeast-1"
   },
   {
-   "events": 1257,
+   "events": 1284,
    "name": "server-ap-southeast-1-30",
    "region": "ap-southeast-1"
   },
   {
-   "events": 470,
+   "events": 1067,
    "name": "server-ap-southeast-1-7",
    "region": "ap-southeast-1"
   },
   {
-   "events": 36,
+   "events": 182,
    "name": "server-ap-southeast-2-46",
    "region": "ap-southeast-2"
   },
   {
-   "events": 1014,
+   "events": 2312,
    "name": "server-ap-southeast-2-47",
    "region": "ap-southeast-2"
   },
   {
-   "events": 235,
+   "events": 1392,
    "name": "server-ca-central-1-36",
    "region": "ca-central-1"
   },
   {
-   "events": 30,
+   "events": 315,
    "name": "server-ca-central-1-37",
    "region": "ca-central-1"
   },
   {
-   "events": 67,
+   "events": 74,
    "name": "server-eu-central-1-10",
    "region": "eu-central-1"
   },
   {
-   "events": 1258,
+   "events": 1289,
    "name": "server-eu-central-1-14",
    "region": "eu-central-1"
   },
   {
-   "events": 288,
+   "events": 1400,
    "name": "server-eu-central-1-18",
    "region": "eu-central-1"
   },
   {
-   "events": 69,
+   "events": 123,
    "name": "server-eu-central-1-2",
    "region": "eu-central-1"
   },
   {
-   "events": 314,
+   "events": 541,
    "name": "server-eu-central-1-22",
    "region": "eu-central-1"
   },
   {
-   "events": 49,
+   "events": 1119,
    "name": "server-eu-central-1-26",
    "region": "eu-central-1"
   },
   {
-   "events": 23,
+   "events": 73,
    "name": "server-eu-central-1-6",
    "region": "eu-central-1"
   },
   {
-   "events": 16,
+   "events": 25,
    "name": "server-eu-north-1-42",
    "region": "eu-north-1"
   },
   {
-   "events": 230,
+   "events": 257,
    "name": "server-eu-north-1-43",
    "region": "eu-north-1"
   },
   {
-   "events": 43,
+   "events": 341,
    "name": "server-eu-west-1-38",
    "region": "eu-west-1"
   },
   {
-   "events": 41,
+   "events": 287,
    "name": "server-eu-west-1-39",
    "region": "eu-west-1"
   },
   {
-   "events": 118,
+   "events": 131,
    "name": "server-eu-west-2-40",
    "region": "eu-west-2"
   },
   {
-   "events": 19,
+   "events": 1020,
    "name": "server-eu-west-2-41",
    "region": "eu-west-2"
   },
   {
-   "events": 29,
+   "events": 1350,
    "name": "server-sa-east-1-48",
    "region": "sa-east-1"
   },
   {
-   "events": 1227,
+   "events": 1376,
    "name": "server-us-east-1-1",
    "region": "us-east-1"
   },
   {
-   "events": 72,
+   "events": 389,
    "name": "server-us-east-1-13",
    "region": "us-east-1"
   },
   {
-   "events": 100,
+   "events": 155,
    "name": "server-us-east-1-17",
    "region": "us-east-1"
   },
   {
-   "events": 109,
+   "events": 542,
    "name": "server-us-east-1-21",
    "region": "us-east-1"
   },
   {
-   "events": 975,
+   "events": 2216,
    "name": "server-us-east-1-25",
    "region": "us-east-1"
   },
   {
-   "events": 39,
+   "events": 1079,
    "name": "server-us-east-1-29",
    "region": "us-east-1"
   },
   {
-   "events": 61,
+   "events": 1519,
    "name": "server-us-east-1-5",
    "region": "us-east-1"
   },
   {
-   "events": 250,
+   "events": 1396,
    "name": "server-us-east-1-9",
    "region": "us-east-1"
   },
   {
-   "events": 499,
+   "events": 2777,
    "name": "server-us-east-2-32",
    "region": "us-east-2"
   },
   {
-   "events": 133,
+   "events": 1197,
    "name": "server-us-east-2-33",
    "region": "us-east-2"
   },
   {
-   "events": 675,
+   "events": 1398,
    "name": "server-us-west-1-34",
    "region": "us-west-1"
   },
   {
-   "events": 1043,
+   "events": 1854,
    "name": "server-us-west-1-35",
    "region": "us-west-1"
   },
   {
-   "events": 320,
+   "events": 2284,
    "name": "server-us-west-2-12",
    "region": "us-west-2"
   },
   {
-   "events": 85,
+   "events": 94,
    "name": "server-us-west-2-16",
    "region": "us-west-2"
   },
   {
-   "events": 92,
+   "events": 148,
    "name": "server-us-west-2-20",
    "region": "us-west-2"
   },
   {
-   "events": 149,
+   "events": 161,
    "name": "server-us-west-2-24",
    "region": "us-west-2"
   },
   {
-   "events": 29,
+   "events": 65,
    "name": "server-us-west-2-28",
    "region": "us-west-2"
   },
   {
-   "events": 323,
+   "events": 334,
    "name": "server-us-west-2-31",
    "region": "us-west-2"
   },
   {
-   "events": 861,
+   "events": 2321,
    "name": "server-us-west-2-4",
    "region": "us-west-2"
   },
   {
-   "events": 215,
+   "events": 603,
    "name": "server-us-west-2-8",
    "region": "us-west-2"
   }
  ],
  "totals": {
-  "ban_replies_ok": 3048,
+  "ban_replies_ok": 4296,
   "ban_replies_other": 0,
-  "dropped": 4101,
+  "dropped": 5499,
   "enrolled": 65,
-  "event_batches": 68,
+  "event_batches": 74,
   "event_batches_not_2xx": 0,
   "per_arm": {
    "ban_10m": {
-    "came_back": 0,
-    "closed": 3,
+    "came_back": 2,
+    "closed": 17,
     "enrolled": 17
    },
    "ban_12h": {
-    "came_back": 0,
-    "closed": 2,
+    "came_back": 3,
+    "closed": 23,
     "enrolled": 23
    },
    "control": {
-    "came_back": 2,
-    "closed": 5,
+    "came_back": 4,
+    "closed": 25,
     "enrolled": 25
    }
   }

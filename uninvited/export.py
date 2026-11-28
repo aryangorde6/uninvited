@@ -54,7 +54,19 @@ def servers(events, since):
     return rows, last
 
 
-def snapshot(attackers, events, now):
+def rollout(events):
+    """The flag's value for attackers outside the experiment, once enrolment closed (Ship the winner):
+    the last value the controller read, when it read it, and how many new attackers it banned with it."""
+    reads = [e for e in events if e.get("what") == "rollout_policy"]
+    if not reads:
+        return None
+    last = reads[-1]
+    # each ban carries the value it used (the read is logged just after the value takes effect)
+    bans = sum(e.get("what") == "rollout_banned" and str(e.get("value")) == str(last.get("value")) for e in events)
+    return {"value": int(last.get("value") or 0), "at": round(last["t"], 1), "banned": bans}
+
+
+def snapshot(attackers, events, now, flagsmith=None):
     since = datetime.fromisoformat(ENROL_FROM).timestamp()
     counts = per_attacker_counts(events)
     rows = []
@@ -78,7 +90,7 @@ def snapshot(attackers, events, now):
     batches = [e.get("status", "") for e in events if e.get("what") == "events_post"]
     replies = [e.get("reply", "") for e in events if e.get("what") == "ban_reply"]
     server_rows, last_health = servers(events, since)
-    gate_text, gate_ok = report(attackers, events, now)
+    gate_text, gate_ok = report(attackers, events, now, flagsmith)
     done = closed(attackers, now)
     per_arm = {arm: {"enrolled": 0, "closed": 0, "came_back": 0} for arm in ("control", "ban_10m", "ban_12h")}
     for ident, a in attackers.items():
@@ -98,6 +110,7 @@ def snapshot(attackers, events, now):
                    "event_batches": len(batches), "event_batches_not_2xx": sum(not s.startswith("2") for s in batches),
                    "dropped": sum(r["dropped"] for r in rows)},
         "gate": {"pass": gate_ok, "text": gate_text},
+        "rollout": rollout(events),
         "servers": server_rows,
         "last_heartbeat": round(last_health, 1),
         "attackers": rows,
@@ -117,9 +130,11 @@ def main():
     ap.add_argument("--data", default="data")
     ap.add_argument("--out", default="snapshot.json")
     ap.add_argument("--now", type=float, default=None)
+    ap.add_argument("--flagsmith", help="Flagsmith's per-arm numbers (as for report.py), so the gate's comparison is published too")
     a = ap.parse_args()
     attackers, events = load(a.data)
-    text = dumps_checked(snapshot(attackers, events, a.now or time.time()))
+    fs = json.load(open(a.flagsmith)) if a.flagsmith else None
+    text = dumps_checked(snapshot(attackers, events, a.now or time.time(), fs))
     with open(a.out, "w") as f:
         f.write(text + "\n")
     print(f"{len(attackers)} attackers written to {a.out}")

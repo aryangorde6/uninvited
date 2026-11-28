@@ -103,10 +103,20 @@ function times(d) {
   const firsts = d.attackers.map((a) => a.first_catch);
   return {
     from, until, winStart, winEnd,
-    lastClose: until + winEnd * 3600,
+    // once enrolment has closed, the last window is the last attacker's own; before that, the latest it could be
+    lastClose: firsts.length && d.generated >= until ? Math.max(...firsts) + winEnd * 3600 : until + winEnd * 3600,
     firstOpen: firsts.length ? Math.min(...firsts) + winStart * 3600 : null,
     firstClose: firsts.length ? Math.min(...firsts) + winEnd * 3600 : null,
   };
+}
+
+// Ship the winner: the value ban_policy now gives every attacker outside the experiment
+function rolloutText(d) {
+  const r = d.rollout;
+  if (!r || !r.value) return null;
+  const what = { 600: "fail2ban's 10-minute default", 43200: "a 12-hour ban" }[r.value] || `${r.value} s`;
+  return [`ban_policy = ${r.value} (${what}) on every server from `, when(r.at),
+    r.banned ? `; ${r.banned} new attacker${r.banned === 1 ? "" : "s"} banned with it` : ""];
 }
 
 function phase(d) {
@@ -142,7 +152,9 @@ function header(d) {
     note.classList.add("show");
   } else if (note) note.classList.remove("show");
   fill("generated", when(d.generated));
-  fill("updated", ago(age));
+  fill("updated", ph === "complete" ? when(d.generated) : ago(age));
+  fill("updated-label", ph === "complete" ? "Final data from" : "Updated");
+  fill("caught-label", ph === "complete" ? "caught in all" : "caught so far");
   fill("snapshot", when(d.generated), ph === "complete" ? " (final)" : ` (${ago(age)}; updated a few times a day)`);
 }
 
@@ -178,7 +190,7 @@ function live(d) {
     enrolling: "Enrolling: every newly caught attacker joins the test.",
     watching: "Enrolment has closed. Now waiting for the last return windows.",
     complete: "The experiment is complete.",
-  }[ph]);
+  }[ph], ...(ph === "complete" && rolloutText(d) ? [" Rolled out: ", ...rolloutText(d), "."] : []));
 
   // the three crews
   for (const k of ORDER) {
@@ -344,6 +356,7 @@ function results(d) {
     + (rep.detect ? ` A difference smaller than about ${rep.detect} points can't be ruled out.` : "");
   else verdict = `A 10-minute ban ${c10.diff < 0 ? "lowered" : "raised"} the share who came back 12–24 hours later by ${Math.abs(c10.diff).toFixed(1)} points (interval ${signed(c10.lo)} to ${signed(c10.hi)}), over ${n} attackers per arm.`;
   fill("verdict", verdict);
+  fill("rollout", ...(rolloutText(d) || [done ? "Not yet" : "After the last window closes"]));
 
   chart(d, per);
 
@@ -357,7 +370,7 @@ function results(d) {
     });
     cmp.replaceChildren(items.length ? h("ul", {}, items)
       : h("p", { class: "intro" }, "Appears once return windows close in both arms. The first closes ", t.firstClose ? when(t.firstClose) : "12 hours after the first catch", "."));
-    if (rep.detect) cmp.append(h("p", {}, `With the sample so far, the smallest drop that could be detected is about ${rep.detect} points.`));
+    if (rep.detect) cmp.append(h("p", {}, `With ${done ? "this" : "the"} sample${done ? "" : " so far"}, the smallest drop that could be detected is about ${rep.detect} points.`));
   }
 
   // the integrity gate

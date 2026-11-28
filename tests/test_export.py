@@ -56,3 +56,22 @@ def test_refuses_anything_like_an_address():
     with pytest.raises(SystemExit):
         dumps_checked({"note": "seen from 203.0.113.7"})
     assert "1.5" in dumps_checked({"version": "1.5", "hours": 12.08})
+
+
+def test_rollout_is_the_last_value_read_and_counts_bans_since():
+    att = {"ip-fff": attacker("0", T0)}
+    events = [{"what": "rollout_policy", "value": "0", "t": T0 + 25 * H},
+              {"what": "rollout_not_banned", "t": T0 + 25.5 * H},
+              {"what": "rollout_policy", "value": "600", "t": T0 + 26 * H},
+              {"what": "rollout_banned", "value": "600", "t": T0 + 26 * H - 1},
+              {"what": "rollout_banned", "value": "600", "t": T0 + 26.2 * H}]
+    assert snapshot(att, events, T0 + 27 * H)["rollout"] == {"value": 600, "at": round(T0 + 26 * H, 1), "banned": 2}
+    assert snapshot(att, [], T0 + 27 * H)["rollout"] is None
+
+
+def test_flagsmith_comparison_reaches_the_published_gate():
+    att = {"ip-a0b": attacker("0", T0, back=T0 + 13 * H)}
+    fs = {"control": {"exposures": 1, "conversions": 1}, "ban_10m": {"exposures": 0, "conversions": 0},
+          "ban_12h": {"exposures": 0, "conversions": 0}}
+    text = snapshot(att, [], T0 + 25 * H, fs)["gate"]["text"]
+    assert "Flagsmith conversions = came_back (control)" in text and "skipped (no --flagsmith" not in text
