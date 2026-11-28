@@ -4,7 +4,7 @@
 
 **Website (live counts, results, method, and the replay): https://uninvited.aryangorde.com**
 
-> The experiment ran live during Toggle Wars (26–29 Nov 2026). **Enrolment closed on Fri 27 Nov at 3:00 PM IST with 65 real attackers** (no ban 25, 10 minutes 17, 12 hours 23; the integrity gate passes). The last return window closes about Sat 28 Nov, 3:05 PM IST; the result and the video go here then.
+> **Result (final, all 65 return windows closed Sat 28 Nov, IST):** over 17–25 real attackers per arm, a 10-minute ban did not measurably change how many came back 12–24 hours later: 4 of 25 with no ban, 2 of 17 with 10 minutes, 3 of 23 with 12 hours (10 minutes vs no ban: −4 points, 95% interval −24 to +20). The 12-hour ban can't be called either. Flagsmith's counts equal ours in every arm, and the integrity gate passes. As committed in advance for a tie, the flag then rolled out fail2ban's default (`ban_policy` = 600) to every server.
 
 ## For judges
 
@@ -12,10 +12,11 @@
 - **The users are real.** Nobody here is simulated: every identity is an address that tried to log in to one of our servers.
 - **Replay it with no key and nothing to install:** the website has no backend. Each page draws itself from one anonymised file, [`site/data/snapshot.json`](site/data/snapshot.json), so the final snapshot is also the replay. To run it on your machine: `python3 -m http.server 8765 --directory site`, then open http://localhost:8765.
 - **The integrity gate runs before any result is read.** It prints PASS or FAIL for the sample ratio, unknown arm values, `came_back` in the log against the saved state, every event batch accepted by Flagsmith, and Flagsmith's numbers per arm against ours (details below).
-- **Re-run the analysis yourself, also with nothing to install:** `python3 -m uninvited.report --snapshot site/data/snapshot.json` (standard library only) reads the same published file and prints the gate and every result: per arm, per /24 and per network operator, with the intervals. Only the check of the controller's private event log is skipped.
-- **Result:** _pending until the last return window closes (about Sat 28 Nov, 3:05 PM IST)._ It is read from Flagsmith's results page and checked by our own calculation once the last window has closed. While the interval on the difference spans zero, the result is "can't call it", with the traffic that would settle it; that wording was fixed in advance.
-- **Video:** _to come._
-- **What a run costs:** about **$27 of AWS** (an estimate: 48 `t4g.nano` servers and one `t4g.micro` controller from Thursday to Saturday afternoon, stopped after the last window), and Flagsmith's free plan. Replaced with the bill after the run.
+- **Re-run the analysis yourself, also with nothing to install:** `python3 -m uninvited.report --snapshot site/data/snapshot.json --flagsmith site/data/flagsmith.json` (standard library only) reads the same published file, plus the numbers read off Flagsmith's results page, and prints the gate (Flagsmith against ours, per arm) and every result: per arm, per /24 and per network operator, with the intervals. Only the check of the controller's private event log is skipped.
+- **Result: can't call it,** in the wording fixed before the start. Over 17 to 25 attackers per arm, a 10-minute ban did not measurably change how many came back 12–24 hours later (difference −4 points, interval −24 to +20). A difference smaller than about 35 points can't be ruled out; detecting a 10-point drop would take about 211 attackers per arm. The 12-hour ban can't be called either (−3 points, −23 to +18). The same holds counted one unit per /24 and per network operator. Details and the full output below ([Result](#result)).
+- **Then the winner shipped with the same flag:** no ban length measurably lowered returns, so, as pre-registered for a tie, `ban_policy` was set to 600 (fail2ban's default) for everyone on Sat 28 Nov at 3:02 PM IST, and the next three attackers outside the experiment were each banned on all 48 servers within 0.8 seconds.
+- **Video:** _link added after upload._
+- **What a run costs:** **$21.51 of AWS** so far (the fleet's budget, credits not subtracted, read Sun 29 Nov; AWS reports with a delay, so the last hours may add a little): 48 `t4g.nano` servers and one `t4g.micro` controller from Thursday noon to Saturday 3:15 PM IST, when every instance was stopped. Flagsmith's free plan.
 
 ## The experiment
 
@@ -33,6 +34,65 @@
 
 **The fleet grew during enrolment, and each change is written below the line in the pre-registration with its reason.** It started with 12 servers in four AWS regions, became 24 at 2:08 PM and 48 in 13 regions by 5:14 PM, because far fewer attackers arrived than planned. The arms, the split, the catch rule, the metric, the dates and the analysis did not change.
 
+## Result
+
+**Final: every return window closed by Sat 28 Nov, 2:36 PM IST.** Analysed from the controller's copy taken at 2:41 PM, with Flagsmith's numbers read off its results page after Refresh at about 2:42 PM. Flagsmith's own page stays on "Collecting data", because it names a winner only from 50 identities and 5 conversions in every variation; so the verdict comes from the pre-registered Beta-binomial check on the same counts, which Flagsmith's match exactly.
+
+| Arm (`ban_policy`) | Enrolled | Came back 12–24 h later | Rate | 95% interval |
+|---|---|---|---|---|
+| No ban (`0`) | 25 | 4 | 16.0% | 6.6–34.9% |
+| 10 minutes (`600`) | 17 | 2 | 11.8% | 3.6–34.5% |
+| 12 hours (`43200`) | 23 | 3 | 13.0% | 4.7–32.3% |
+
+- **10 minutes vs no ban (primary):** −4.2 points, 95% interval −23.9 to +19.8, chance it is lower 62%: **can't call it.**
+- **12 hours vs no ban:** −3.0 points, −22.9 to +17.9, 60%: **can't call it.**
+- **Counted one unit per /24 and per network operator:** can't call it either way. 7 of the 9 returns came from one network operator.
+- **What the bans did block (mechanical, not the metric):** in the 12 hours after the first catch, the median attacker made 43 login attempts with no ban, 5 with a 10-minute ban and 0 with a 12-hour ban (the firewall dropped the rest). A ban stops an attacker while it lasts; this run found no sign that a longer one keeps it away afterwards, and it could only have seen a large effect.
+- **The rollout:** `ban_policy` = 600 for everyone from Sat 28 Nov, 3:02 PM IST (see the Rollout row above).
+
+```
+INTEGRITY GATE
+  [PASS] sample ratio (34/33/33): {'control': 25, 'ban_10m': 17, 'ban_12h': 23}, p = 0.493
+  [PASS] no unknown arm values: 0 attackers with a value outside 0/600/43200
+  [PASS] came_back: log matches state: 9 logged, 9 in state
+  [PASS] every event batch accepted by Flagsmith: 74 batches, 0 not 2xx
+  [PASS] Flagsmith exposures = enrolments (control): Flagsmith 25, controller 25
+  [PASS] Flagsmith conversions = came_back (control): Flagsmith 4, controller 4
+  [PASS] Flagsmith exposures = enrolments (ban_10m): Flagsmith 17, controller 17
+  [PASS] Flagsmith conversions = came_back (ban_10m): Flagsmith 2, controller 2
+  [PASS] Flagsmith exposures = enrolments (ban_12h): Flagsmith 23, controller 23
+  [PASS] Flagsmith conversions = came_back (ban_12h): Flagsmith 3, controller 3
+  [info] A/A noise floor (control, even vs odd identity): 3/13 vs 1/12, p = 0.32
+
+GATE: PASS
+
+RESULTS (only attackers whose window has closed: 65 of 65)
+
+Primary: one unit per address
+  control      4 of    25 came back  (16.0%)
+  ban_10m      2 of    17 came back  (11.8%)
+  ban_12h      3 of    23 came back  (13.0%)
+  ban_10m vs control: P(lower) = 61.6%, difference -4.2 points, 95% interval -23.9 to +19.8: can't call it (interval spans zero)
+  ban_12h vs control: P(lower) = 60.4%, difference -3.0 points, 95% interval -22.9 to +17.9: can't call it (interval spans zero)
+  smallest drop this sample could detect: about 35 points
+
+Robustness: one unit per /24
+  control      2 of    20 came back  (10.0%)
+  ban_10m      1 of    12 came back  (8.3%)
+  ban_12h      0 of    15 came back  (0.0%)
+  ban_10m vs control: P(lower) = 49.7%, difference -1.7 points, 95% interval -21.1 to +25.2: can't call it (interval spans zero)
+  ban_12h vs control: P(lower) = 82.9%, difference -10.0 points, 95% interval -26.4 to +10.5: can't call it (interval spans zero)
+  smallest drop this sample could detect: about 34 points
+
+Robustness: one unit per network operator (ASN)
+  control      2 of    15 came back  (13.3%)
+  ban_10m      0 of     9 came back  (0.0%)
+  ban_12h      0 of     8 came back  (0.0%)
+  ban_10m vs control: P(lower) = 78.3%, difference -13.3 points, 95% interval -32.8 to +17.3: can't call it (interval spans zero)
+  ban_12h vs control: P(lower) = 75.5%, difference -13.3 points, 95% interval -32.4 to +19.9: can't call it (interval spans zero)
+  smallest drop this sample could detect: about 48 points
+```
+
 ## How Flagsmith is used
 
 Without Flagsmith the servers don't know how long to ban: the flag is the ban policy for the whole fleet.
@@ -44,7 +104,7 @@ Without Flagsmith the servers don't know how long to ban: the flag is the ban po
 | Event `came_back` | Sent with `track_event` the first time the attacker reaches port 22 again, 12h05m–24h05m after it was first caught. |
 | Experiment | `came_back` as the primary metric, lower is better, with the pre-registered hypothesis. Its results page gives the win probability and the credible interval. |
 | Flag `ban_enforce` | The kill switch, read every 30 seconds: off means no new enrolments and no new bans on any server. |
-| Rollout | On the controller since Fri 27 Nov 3:17 PM IST. Once enrolment has closed, an attacker outside the experiment gets `ban_policy`'s value for everyone, read every 30 seconds along with the kill switch (environment flags, no identity, so no exposure). When the experiment ends, the winner is rolled out by setting that value in Flagsmith, and the next catch on any server gets it within 30 seconds. Attackers in the experiment keep their arm, so the rollout can't touch the measurement. |
+| Rollout | On the controller since Fri 27 Nov 3:17 PM IST. Once enrolment has closed, an attacker outside the experiment gets `ban_policy`'s value for everyone, read every 30 seconds along with the kill switch (environment flags, no identity, so no exposure). Attackers in the experiment keep their arm, so the rollout can't touch the measurement. **What happened on Sat 28 Nov:** the experiment was completed at 2:58 PM IST with "Roll out a variant" → `ban_10m`. That set `ban_10m`'s weight to 100%, which is what identities get, but left the flag's control value at `0`, which is what a request with no identity gets, so the controller kept reading `0`. Setting the control value to `600` by hand (3:02:11 PM) fixed it: the controller logged `rollout_policy` 600 at 3:02:46 PM, and the next three catches outside the experiment were banned for 600 seconds on all 48 servers (144 replies, all "ok"). |
 
 ## How it works
 
@@ -64,7 +124,7 @@ Without Flagsmith the servers don't know how long to ban: the flag is the ban po
 | `uninvited/export.py` | The anonymised dataset the website reads |
 | `fleet/` | Launcher with hard limits, cloud-init for servers and controller, the ban and log scripts, the firewall table, setup checks, the controller update script |
 | `site/` | The website |
-| `tests/` | 61 tests, run on every push by `.github/workflows/tests.yml` |
+| `tests/` | 63 tests, run on every push by `.github/workflows/tests.yml` |
 
 ## Data
 
@@ -122,22 +182,11 @@ A new AWS account may allow only a few small instances per region until a quota 
 ```bash
 cd /opt/uninvited && sudo python3 -m uninvited.report --data /var/lib/uninvited   # on the controller
 python3 -m uninvited.report --data DIR --flagsmith flagsmith.json              # with Flagsmith's numbers per arm
-python3 -m uninvited.report --snapshot site/data/snapshot.json                 # from the published dataset
+python3 -m uninvited.report --snapshot site/data/snapshot.json --flagsmith site/data/flagsmith.json   # from the published dataset
 ```
-The gate's output starts like this (from the controller on Fri 27 Nov, ~5:10 PM IST, after enrolment closed; 10 of 65 windows had closed):
-```
-INTEGRITY GATE
-  [PASS] sample ratio (34/33/33): {'control': 25, 'ban_10m': 17, 'ban_12h': 23}, p = 0.493
-  [PASS] no unknown arm values: 0 attackers with a value outside 0/600/43200
-  [PASS] came_back: log matches state: 3 logged, 3 in state
-  [PASS] every event batch accepted by Flagsmith: 68 batches, 0 not 2xx
-  [----] Flagsmith comparison skipped (no --flagsmith file)
-  [info] A/A noise floor (control, even vs odd identity): 1/3 vs 1/2, p = 0.71
+The final run's full output is in [Result](#result).
 
-GATE: PASS
-```
-
-**Update the website's data:**
+**Update the website's data** (with `--flagsmith flagsmith.json`, the gate's Flagsmith comparison is published too):
 ```bash
 python3 -m uninvited.export --data /var/lib/uninvited --out site/data/snapshot.json
 ```

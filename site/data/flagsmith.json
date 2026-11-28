@@ -1,0 +1,15 @@
+{
+ "_source": "Flagsmith results page, Production experiment 557, after Refresh, Sat 28 Nov 2026 ~2:42 PM IST, after the last window closed at 2:36:51 PM (exposures, and conversions = occurrence rate x exposures: 16.0% of 25, 11.8% of 17, 13.0% of 23); status Collecting data",
+ "control": {
+  "exposures": 25,
+  "conversions": 4
+ },
+ "ban_10m": {
+  "exposures": 17,
+  "conversions": 2
+ },
+ "ban_12h": {
+  "exposures": 23,
+  "conversions": 3
+ }
+}
