@@ -16,7 +16,7 @@
 - **Result: can't call it,** in the wording fixed before the start. Over 17 to 25 attackers per arm, a 10-minute ban did not measurably change how many came back 12–24 hours later (difference −4 points, interval −24 to +20). A difference smaller than about 35 points can't be ruled out; detecting a 10-point drop would take about 211 attackers per arm. The 12-hour ban can't be called either (−3 points, −23 to +18). The same holds counted one unit per /24 and per network operator. Details and the full output below ([Result](#result)).
 - **Then the winner shipped with the same flag:** no ban length measurably lowered returns, so, as pre-registered for a tie, `ban_policy` was set to 600 (fail2ban's default) for everyone on Sat 28 Nov at 3:02 PM IST, and the next three attackers outside the experiment were each banned on all 48 servers within 0.8 seconds.
 - **Video:** _link added after upload._
-- **What a run costs:** **$21.51 of AWS** so far (the fleet's budget, credits not subtracted, read Sun 29 Nov; AWS reports with a delay, so the last hours may add a little): 48 `t4g.nano` servers and one `t4g.micro` controller from Thursday noon to Saturday 3:15 PM IST, when every instance was stopped. Flagsmith's free plan.
+- **What a run costs:** **$25.63 of AWS** (the fleet's budget, credits not subtracted, read Sun 29 Nov 3:05 AM IST; paid from AWS credits): 48 `t4g.nano` servers and one `t4g.micro` controller from Thursday noon to Saturday 3:15 PM IST, when every instance was stopped. Their stopped disks (392 GB) add about $1 a day until the instances are deleted. Flagsmith's free plan.
 
 ## The experiment
 
